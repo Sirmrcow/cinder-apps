@@ -1,0 +1,17 @@
+{
+  "id": "DICE",
+  "name": "Dice",
+  "description": "Roll two dice with a click, Space or Enter. Shows your last five totals.",
+  "version": "1.0.0",
+  "developer": "Sirmrcow",
+  "submitter": "Sirmrcow",
+  "source": "https://github.com/Sirmrcow/cinder-apps/tree/main/examples/dice",
+  "size": 24608,
+  "sha256": "5dadf853670c1b8dc6255d1e5e0611ff384e8508e63682403dfb0c481d837b2a",
+  "window": [
+    380,
+    300
+  ],
+  "issue": 2,
+  "published": "2026-12-05"
+}

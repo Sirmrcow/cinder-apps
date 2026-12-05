@@ -1,2 +1,3 @@
 CINDER-CATALOG 1
 CLICKER|Clicker|1.0.0|Cinder OS|20512|fe219a93a08d2a270944d3dc0f82edec29689ee8e1bbff7cbc47ba47da32f6f0|/apps/CLICKER/CLICKER.BIP|Click the button as many times as you can. Saves your best score.
+DICE|Dice|1.0.0|Sirmrcow|24608|5dadf853670c1b8dc6255d1e5e0611ff384e8508e63682403dfb0c481d837b2a|/apps/DICE/DICE.BIP|Roll two dice with a click, Space or Enter. Shows your last five totals.
