@@ -1,5 +1,18 @@
 {
   "version": 1,
-  "updated": "2026-12-05T07:30:30Z",
-  "apps": []
+  "updated": "2026-12-05T12:24:22Z",
+  "apps": [
+    {
+      "id": "CLICKER",
+      "name": "Clicker",
+      "description": "Click the button as many times as you can. Saves your best score.",
+      "version": "1.0.0",
+      "developer": "Cinder OS",
+      "size": 20512,
+      "sha256": "fe219a93a08d2a270944d3dc0f82edec29689ee8e1bbff7cbc47ba47da32f6f0",
+      "url": "https://raw.githubusercontent.com/Sirmrcow/cinder-apps/main/apps/CLICKER/CLICKER.BIP",
+      "source": "https://github.com/Sirmrcow/cinder-apps/tree/main/examples/clicker",
+      "published": "2026-12-05"
+    }
+  ]
 }

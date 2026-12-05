@@ -1,0 +1,7 @@
+<bip id="CLICKER" kind="window">
+  <name>Clicker</name>
+  <description>Click the button as many times as you can. Saves your best score.</description>
+  <version>1.0.0</version>
+  <developer>Cinder OS</developer>
+  <window width="360" height="220" />
+</bip>

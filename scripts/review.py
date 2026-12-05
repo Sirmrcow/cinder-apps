@@ -287,6 +287,29 @@ def main():
     if command == "catalog":
         build_catalog()
         return 0
+    if command == "add":
+        # Maintainer shortcut: review.py add PATH/ID.BIP SOURCE-URL [SUBMITTER]
+        if len(sys.argv) < 4:
+            print("Usage: review.py add PATH/ID.BIP SOURCE-URL [GITHUB-USER]")
+            return 2
+        path, source = Path(sys.argv[2]), sys.argv[3]
+        submitter = sys.argv[4] if len(sys.argv) > 4 else OWNER_REPO.split("/")[0]
+        app_id = path.stem.upper()
+        body = (f"### App ID\n\n{app_id}\n\n### Source code\n\n{source}\n\n"
+                f"### Package\n\nhttps://github.com/user-attachments/files/0/{app_id}.zip\n")
+        global download_zip
+        buffer = io.BytesIO()
+        with zipfile.ZipFile(buffer, "w") as archive:
+            archive.writestr(f"{app_id}.BIP", path.read_bytes())
+        download_zip = lambda url: buffer.getvalue()
+        try:
+            app = evaluate({"issue": {"number": 0, "user": {"login": submitter}, "body": body}})
+        except Rejected as problem:
+            print(f"Not published: {problem}")
+            return 1
+        publish(app)
+        print(summary(app))
+        return 0
     if command not in ("check", "publish"):
         print(__doc__)
         return 2

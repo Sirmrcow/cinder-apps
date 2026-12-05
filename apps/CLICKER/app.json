@@ -1,0 +1,17 @@
+{
+  "id": "CLICKER",
+  "name": "Clicker",
+  "description": "Click the button as many times as you can. Saves your best score.",
+  "version": "1.0.0",
+  "developer": "Cinder OS",
+  "submitter": "Sirmrcow",
+  "source": "https://github.com/Sirmrcow/cinder-apps/tree/main/examples/clicker",
+  "size": 20512,
+  "sha256": "fe219a93a08d2a270944d3dc0f82edec29689ee8e1bbff7cbc47ba47da32f6f0",
+  "window": [
+    360,
+    220
+  ],
+  "issue": 0,
+  "published": "2026-12-05"
+}
