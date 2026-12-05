@@ -1,0 +1,7 @@
+<bip id="DICE" kind="window">
+  <name>Dice</name>
+  <description>Roll two dice with a click, Space or Enter. Shows your last five totals.</description>
+  <version>1.0.0</version>
+  <developer>Sirmrcow</developer>
+  <window width="380" height="300" />
+</bip>
