@@ -9,6 +9,14 @@ Open [Submit an app](../../issues/new?template=submit-app.yml), fill in the form
 attach a zip holding your `ID.BIP`. The name, description, version and developer are
 read from the package, so set them in `bip.xml` first.
 
+From a terminal, upload the zip to a release of your own repo and put that link in the
+Package field instead:
+
+```
+gh release create v1.0.0 ID.zip
+gh issue create --repo Sirmrcow/cinder-apps --label submission --title "Submit: Name" --body-file form.md
+```
+
 1. The **Check submission** workflow reads the package the same way Cinder's loader
    does and comments with what it found. It labels the issue `ready for review` or
    `needs changes`. Editing the issue runs it again.

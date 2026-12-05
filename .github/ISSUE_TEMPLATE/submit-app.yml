@@ -27,7 +27,7 @@ body:
     id: package
     attributes:
       label: Package
-      description: Drag a zip file holding just your ID.BIP into this box. GitHub doesn't accept .bip files directly.
+      description: Drag a zip file holding just your ID.BIP into this box. GitHub doesn't accept .bip files directly. You can also paste the link to that zip on one of your GitHub releases.
     validations:
       required: true
   - type: textarea

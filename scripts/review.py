@@ -41,7 +41,9 @@ PACKAGE_MAX = 48 * 1024 * 1024
 ID_RE = re.compile(r"^[A-Za-z0-9_-]{1,8}$")
 ATTACHMENT_RE = re.compile(
     r"https://github\.com/(?:user-attachments/files/\d+/[^\s)\]]+?\.zip"
-    r"|[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+/files/\d+/[^\s)\]]+?\.zip)"
+    r"|[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+/files/\d+/[^\s)\]]+?\.zip"
+    # A zip published on a GitHub release, so a package can be sent without the web form.
+    r"|[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+/releases/download/[^\s/)\]]+/[^\s/)\]]+?\.zip)"
 )
 URL_RE = re.compile(r"^https?://[^\s<>\"]+$")
 
@@ -182,7 +184,8 @@ def evaluate(event):
         raise Rejected("Add a link to the app's source code, starting with https://.")
     attachments = ATTACHMENT_RE.findall(fields.get("Package", "") or issue.get("body", ""))
     if not attachments:
-        raise Rejected("Attach a zip file holding your .bip in the Package field. Drag it into the box on the form.")
+        raise Rejected("Attach a zip file holding your .bip in the Package field. Drag it into the box on the form, "
+                       "or paste the link to a zip on one of your GitHub releases.")
 
     package = package_from_zip(download_zip(attachments[0]), app_id)
     image_size, relocations, meta = read_package(package)
