@@ -1,0 +1,48 @@
+﻿name: Submit an app
+description: Send a .bip app for review. Approved apps appear in the App Store inside Cinder OS.
+title: "Submit: "
+labels: ["submission"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for making something for Cinder. The name, description, version and developer are read from your package, so set them in `bip.xml` before you build. The rules are on the Publish page of the Cinder website.
+  - type: input
+    id: app-id
+    attributes:
+      label: App ID
+      description: The id from bip.xml, 1 to 8 letters, digits, _ or -. It becomes the install folder, Apps/ID/ID.BIP.
+      placeholder: SNAKE2
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Source code
+      description: A public link to the app's source code.
+      placeholder: https://github.com/you/snake2
+    validations:
+      required: true
+  - type: textarea
+    id: package
+    attributes:
+      label: Package
+      description: Drag a zip file holding just your ID.BIP into this box. GitHub doesn't accept .bip files directly.
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: How to try it
+      description: Anything the reviewer should know, such as controls or files the app saves.
+    validations:
+      required: false
+  - type: checkboxes
+    id: rules
+    attributes:
+      label: Rules
+      options:
+        - label: I made this app or have the right to publish it, including its art and sounds.
+          required: true
+        - label: The app follows the App Store rules on the Publish page.
+          required: true

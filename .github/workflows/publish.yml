@@ -1,0 +1,53 @@
+name: Publish approved app
+
+# Adding the "approved" label to a submission publishes it. Only the repository
+# owner's label counts, so nobody else can approve an app.
+on:
+  issues:
+    types: [labeled]
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: publish
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: >-
+      github.event.label.name == 'approved' &&
+      github.event.sender.login == github.repository_owner &&
+      contains(github.event.issue.labels.*.name, 'submission')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - id: review
+        run: python scripts/review.py publish
+      - name: Commit the app and catalog
+        if: steps.review.outputs.ok == 'true'
+        env:
+          APP: ${{ steps.review.outputs.app }}
+        run: |
+          git config user.name "cinder-apps bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add apps catalog.json catalog.txt
+          git commit -m "Publish $APP"
+          git push
+      - name: Tell the submitter
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ISSUE: ${{ github.event.issue.number }}
+          OK: ${{ steps.review.outputs.ok }}
+        run: |
+          gh issue comment "$ISSUE" --repo "$GITHUB_REPOSITORY" --body-file review-comment.md
+          if [ "$OK" = "true" ]; then
+            gh issue edit "$ISSUE" --repo "$GITHUB_REPOSITORY" --add-label "published" --remove-label "ready for review" || true
+            gh issue close "$ISSUE" --repo "$GITHUB_REPOSITORY" --reason completed
+          else
+            gh issue edit "$ISSUE" --repo "$GITHUB_REPOSITORY" --remove-label "approved" || true
+          fi
